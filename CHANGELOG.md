@@ -1,5 +1,16 @@
 ## [Unreleased]
 
+## [1.3.7] - 2026-11-30
+
+### Fixed
+
+- **The package ships no install-time scripts.** Consumers installing with npm's
+  `--strict-allow-scripts` no longer hit `ESTRICTALLOWSCRIPTS`: the contributor-only "this repo
+  uses pnpm" guard ran as a `preinstall` script, which npm executes for registry installs too. The
+  guard moved, unchanged, into `prepare`, which npm never runs for a registry tarball, so it still
+  stops `npm install` in a git checkout. Reported against apple-notes-mcp as
+  sweetrb/apple-notes-mcp#345 by @wsmartf.
+
 ## [1.3.6] - 2026-11-18
 
 ### Changed
