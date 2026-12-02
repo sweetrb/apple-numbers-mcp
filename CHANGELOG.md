@@ -1,5 +1,11 @@
 ## [Unreleased]
 
+## [1.3.8] - 2026-12-02
+
+### Changed
+
+- **`numbers-parser` 4.22.2 → 4.23.2** (sidecar runtime pin, #125): adds Numbers 16.0 support, fixes comments across multiple tables (#283), and fixes small scientific literals in decoded formulas, plus upstream fixes #305/#307. No API changes. Checked against real spreadsheets: `info` and `read` return clean JSON on stdout.
+
 ## [1.3.7] - 2026-11-30
 
 ### Fixed
