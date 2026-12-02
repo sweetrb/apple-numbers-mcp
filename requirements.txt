@@ -1,1 +1,1 @@
-numbers-parser==4.22.2
+numbers-parser==4.23.2
