@@ -1,5 +1,15 @@
 ## [Unreleased]
 
+## [1.3.9] - 2026-12-06
+
+### Security
+
+- **`cross-spawn` floored at `>=7.1.2 <8`** (pnpm override) for GHSA-ghv9-86vm-4v8m (critical),
+  GHSA-m6qr-m48x-3xhh (high) and GHSA-w3gc-668g-rf8f (high), all patched in 7.1.1; the install
+  tree moves from 7.0.6 to 7.1.2. Reached via `@modelcontextprotocol/sdk` (its stdio client
+  transport, which this server never imports, so `cross-spawn` is not inlined into the shipped
+  `build/index.js` bundle) and, dev-only, via `eslint`. Stays on the 7.x major.
+
 ## [1.3.8] - 2026-12-02
 
 ### Changed

@@ -59,6 +59,15 @@ overrides:
   # the HTTP transport this stdio server never enters; install-tree hygiene, not
   # a runtime exposure. Two-sided range, for the reason recorded on fast-uri.
   body-parser: ">=2.4.0 <3"
+  # GHSA-ghv9-86vm-4v8m (critical), GHSA-m6qr-m48x-3xhh (high) and
+  # GHSA-w3gc-668g-rf8f (high), all patched in 7.1.1; floored at 7.1.2
+  # (published 2026-11-29, cleared the 7-day soak above on 2026-12-06; no
+  # minimumReleaseAgeExclude). Reached via @modelcontextprotocol/sdk (its stdio
+  # CLIENT transport, which this server never imports -- cross-spawn is absent
+  # from the shipped build/index.js bundle) and dev-only via eslint. 8.0.0 is
+  # the latest dist-tag; the range deliberately stays on the 7.x major.
+  # Two-sided range, for the reason recorded on fast-uri.
+  cross-spawn: ">=7.1.2 <8"
   # GHSA-mh99-v99m-4gvg / CVE-2026-14257 (high): unbounded brace expansion.
   # Dev toolchain only -- brace-expansion is not in the shipped bundle -- but
   # three separate majors are reachable here (eslint -> minimatch@3 -> v1,
