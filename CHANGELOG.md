@@ -1,5 +1,16 @@
 ## [Unreleased]
 
+## [1.3.10] - 2026-12-08
+
+### Security
+
+- **`minimatch` override floors raised to `>=11.0.10 <12`** (pnpm overrides) for GHSA-3924-r96c-gp9w
+  (low: a `__proto__` key bypasses cache-key weighting in minimatch's shared matcher cache; Dependabot
+  alert #52), patched in 11.0.10. Adds a third selector (`minimatch@>=11.0.0 <12`) because
+  `@typescript-eslint/typescript-estree` now requests `^11.0.1`, which the existing 3.x/10.x selectors
+  did not catch. Dev-toolchain only (eslint, typescript-estree); not in the shipped `build/index.js`
+  bundle, which is unchanged.
+
 ## [1.3.9] - 2026-12-06
 
 ### Security
