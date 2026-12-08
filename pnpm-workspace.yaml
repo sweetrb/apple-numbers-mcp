@@ -37,8 +37,17 @@ overrides:
   # soak above; 11.0.10 (published 2026-11-30) is not yet, and there is no
   # minimumReleaseAgeExclude carve-out, so it flows in once it matures. Same
   # reachability: dev toolchain only, not in the shipped bundle.
-  "minimatch@>=3.0.0 <4": ">=11.0.9 <12"
-  "minimatch@>=10.0.0 <11": ">=11.0.9 <12"
+  #
+  # 2026-12-08: floor raised to 11.0.10 for GHSA-3924-r96c-gp9w (low); 11.0.10
+  # (published 2026-11-30) is past the 7-day soak above. 11.0.11 (published
+  # 2026-12-07) is still inside the soak, so it flows in once it matures.
+  # typescript-estree 8.74.0 now requests "^11.0.1", which neither selector
+  # above matches (they only catch the old 3.x / 10.x requests), so a third
+  # selector floors the 11.x request too -- without it that path stays on the
+  # lockfile's 11.0.9.
+  "minimatch@>=3.0.0 <4": ">=11.0.10 <12"
+  "minimatch@>=10.0.0 <11": ">=11.0.10 <12"
+  "minimatch@>=11.0.0 <12": ">=11.0.10 <12"
   # GHSA-rmxm-3fg6-px4f (moderate): serveStatic double-decode, fixed in 2.1.3
   # (published 2026-09-29, past the 7-day soak above). This entry used to be the
   # exact pin `2.0.10`, which became a CEILING the moment the fix shipped -- a
