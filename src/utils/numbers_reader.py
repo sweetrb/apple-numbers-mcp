@@ -586,7 +586,7 @@ def cmd_import(args):
     rows = []
     if fmt in ("csv", "tsv"):
         delimiter = "\t" if fmt == "tsv" else ","
-        with open(input_path, newline="", encoding="utf-8") as f:
+        with open(input_path, newline="", encoding="utf-8-sig") as f:
             reader = csv_mod.reader(f, delimiter=delimiter)
             headers = next(reader, [])
             for row in reader:
