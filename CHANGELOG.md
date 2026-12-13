@@ -1,5 +1,12 @@
 ## [Unreleased]
 
+## [1.3.11] - 2026-12-13
+
+### Fixed
+
+- CSV and TSV imports now strip the leading UTF-8 byte order mark so the first
+  column can be read by its original name.
+
 ## [1.3.10] - 2026-12-08
 
 ### Security
