@@ -560,6 +560,26 @@ describe.skipIf(!canRun)("Integration: Numbers Reader", () => {
       expect(result.numRows).toBe(2);
     });
 
+    it.each([
+      ["csv", ","],
+      ["tsv", "\t"],
+    ] as const)("should import a %s file with a UTF-8 BOM", async (format, delimiter) => {
+      const { writeFileSync } = await import("node:fs");
+      const inputPath = join(tmpDir, `with-bom.${format}`);
+      const outPath = join(tmpDir, `with-bom-${format}.numbers`);
+      writeFileSync(inputPath, `\ufeffName${delimiter}Age\nAlice${delimiter}30\n`);
+
+      const result = manager.importFile(inputPath, outPath, { format });
+      expect(result.numHeaders).toBe(2);
+
+      const data = manager.readTable(outPath);
+      expect(data.headers).toEqual(["Name", "Age"]);
+      expect(data.rows).toEqual([["Alice", 30]]);
+      expect(manager.readTable(outPath, undefined, undefined, { columns: ["Name"] }).rows).toEqual([
+        ["Alice"],
+      ]);
+    });
+
     it("should import a JSON file", () => {
       const outPath = join(tmpDir, "from-json.numbers");
       const result = manager.importFile(join(tmpDir, "test.json"), outPath, {
