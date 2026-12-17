@@ -1,5 +1,11 @@
 ## [Unreleased]
 
+## [1.3.12] - 2026-12-17
+
+### Security
+
+- **Raised the `vite` floor to `>=7.3.8 <8`** (GHSA-p4f5-76q4-ffq7, critical). `vite` is dev-only here (reached via `vitest` and `@vitest/coverage-v8`) and is not in the shipped bundle. It is now a real `devDependency` range as in the sibling repos, because pnpm 11 does not re-resolve a peer-only `vite` from an override alone.
+
 ## [1.3.11] - 2026-12-13
 
 ### Fixed
