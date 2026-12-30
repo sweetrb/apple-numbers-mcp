@@ -2,7 +2,7 @@
 
 ## [1.3.14] - 2026-12-30
 ### Changed
-- Dependency bump via Dependabot; committed bundle rebuilt. (automated)
+- `@modelcontextprotocol/sdk` 1.32.2 -> 1.32.3 (bundled): protocol validation stops after 10 issues, so error messages for malformed requests are shorter.
 
 ## [1.3.13] - 2026-12-23
 
