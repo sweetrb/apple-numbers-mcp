@@ -45,9 +45,10 @@ overrides:
   # above matches (they only catch the old 3.x / 10.x requests), so a third
   # selector floors the 11.x request too -- without it that path stays on the
   # lockfile's 11.0.9.
-  "minimatch@>=3.0.0 <4": ">=11.0.10 <12"
-  "minimatch@>=10.0.0 <11": ">=11.0.10 <12"
-  "minimatch@>=11.0.0 <12": ">=11.0.10 <12"
+  # 2026-12-31: >=11.0.22 is the newest floor past the soak; 11.0.25 is still due.
+  "minimatch@>=3.0.0 <4": ">=11.0.22 <12"
+  "minimatch@>=10.0.0 <11": ">=11.0.22 <12"
+  "minimatch@>=11.0.0 <12": ">=11.0.22 <12"
   # GHSA-rmxm-3fg6-px4f (moderate): serveStatic double-decode, fixed in 2.1.3
   # (published 2026-09-29, past the 7-day soak above). This entry used to be the
   # exact pin `2.0.10`, which became a CEILING the moment the fix shipped -- a
@@ -184,7 +185,8 @@ overrides:
   # empty merge source contributes nothing to the tally while still costing CPU
   # -- the cap does not bound the work. Same chain (eslint -> @eslint/eslintrc ->
   # js-yaml), same development scope, same absence from the shipped bundle.
-  js-yaml: ^4.3.2
+  # 2026-12-31: floor raised for GHSA-2xrw-5p2q-h55j.
+  js-yaml: ^4.3.3
   # GHSA-x5fp-wj9c-mxmx (array-limit bypass via bracket-key comma parsing) and
   # GHSA-4mjr-xmp4-gh2g (DoS via attacker-controlled isBuffer), both fixed in
   # 6.16.0. Reached via @modelcontextprotocol/sdk -> express ->
